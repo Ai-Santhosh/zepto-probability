@@ -1,0 +1,15 @@
+/* Presses every button, moves every slider and changes every list on one page. Paste in the browser console. */
+window.robot=async(id,ms=9000)=>{const T0=performance.now(),bad=[],seen=new Set();const wait=t=>new Promise(r=>setTimeout(r,t));const onE=e=>bad.push('error: '+(e.message||e.reason));addEventListener('error',onE);addEventListener('unhandledrejection',onE);const P=print;window.print=()=>{};
+location.hash=id;await wait(250);const V=document.querySelector('#view');
+const look=w=>{const t=V.innerText;for(const x of['NaN','undefined','Infinity','[object','null'])if(t.includes(x)){const i=t.indexOf(x);bad.push(`${w}: "${t.slice(Math.max(0,i-40),i+30).replace(/\n/g,' ')}"`)}if(document.documentElement.scrollWidth>innerWidth+1)bad.push(w+': page wider than screen '+document.documentElement.scrollWidth);};look('start');
+const wide=[...V.querySelectorAll('.work *,.paper *,.sh *,.hd *')].filter(e=>{const h=e.closest('.work,.paper,.sh,.hd'),a=e.getBoundingClientRect(),b=h.getBoundingClientRect();return a.width&&!e.closest('.tw,pre,svg,.dots,.skip')&&a.right>b.right+3}).slice(0,3).map(e=>e.tagName+'.'+e.className+' '+e.textContent.slice(0,30));if(wide.length)bad.push('sticks out: '+wide.join(' | '));
+const imgs=[...V.querySelectorAll('img')].filter(i=>i.complete&&!i.naturalWidth&&i.loading!=='lazy');if(imgs.length)bad.push('broken picture '+imgs[0].src);
+const small=[...V.querySelectorAll('.side *,.sec *')].filter(e=>e.childNodes.length&&[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim())&&parseFloat(getComputedStyle(e).fontSize)<12.5&&!e.closest('svg')).length;if(small)bad.push(small+' pieces of text under 12.5px');
+let clicks=0,moves=0;const key=b=>b.id+[...b.attributes].filter(a=>a.name.startsWith('data-')).map(a=>a.name+a.value).join()+(b.className||'')+b.textContent.trim().slice(0,18);
+for(let round=0;round<60&&performance.now()-T0<ms;round++){const b=[...V.querySelectorAll('button:not([disabled]),.ven .rg')].find(x=>!seen.has(key(x))&&x.getClientRects().length&&x.tabIndex!==-2);if(!b)break;seen.add(key(b));try{b.dispatchEvent(new MouseEvent('click',{bubbles:true}));clicks++}catch(e){bad.push('click '+key(b)+e)}await wait(4);if(clicks%6===0)look('after '+key(b).slice(0,40))}
+/* the rest in bigger steps */
+for(const b of[...V.querySelectorAll('button:not([disabled])')]){if(performance.now()-T0>ms)break;if(!b.isConnected||seen.has(key(b)))continue;seen.add(key(b));b.click();clicks++;await wait(1)}look('after all buttons');
+await wait(750);
+for(const d of V.querySelectorAll('[data-dial]')){const r=d.querySelector('[type=range]');for(const x of[r.min,r.max,(+r.min+ +r.max)/2]){r.value=x;r.dispatchEvent(new Event('input',{bubbles:true}));moves++;look(`${d.dataset.dial}=${x}`)}}
+for(const s of V.querySelectorAll('select'))for(const o of[...s.options].slice(0,30)){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));moves++;}look('after lists');
+await wait(60);removeEventListener('error',onE);removeEventListener('unhandledrejection',onE);window.print=P;return{id,clicks,moves,bad:[...new Set(bad)].slice(0,8)}};
