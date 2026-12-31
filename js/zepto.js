@@ -18,7 +18,7 @@ const PAY=[['upi','UPI','Google Pay, PhonePe, Paytm'],['cod','Cash on delivery',
 const payIcon=p=>p==='upi'?'<img src="assets/logos/upi.svg" alt="">':ic(EV[p].icon);
 const payOf=r=>['upi','cod','card'][r.v>>16&3],code=r=>'Z'+String(r.i).padStart(3,'0');
 /* one order as a card. a and b are the events being watched */
-Zp.order=(r,{a='',b='',c='',head=''}={})=>{const t=(e,x='')=>`<span class="${e===a?'a':e===b?'b':x}">${ic(EV[e].icon)}${EV[e].name}</span>`;return`<article class="od ${c}"><header><span>${head||'Order '+code(r)}</span></header><div class="im">${bag(r).map(p=>`<span class="${p.fam===a?'a':p.fam===b?'b':''}"><img src="${pic(p.id)}" alt="${esc(p.name)}"></span>`).join('')||'<small>Nothing from these 16 groups</small>'}</div><div class="tg">${t(payOf(r))}${EV.late.test(r)?t('late','ko'):t('ontime','ok')}${EV.bad.test(r)?t('bad','ko'):t('good','ok')}</div></article>`};
+Zp.order=(r,{a='',b='',c='',head=''}={})=>{const t=(e,x='')=>`<span class="${e===a?'a':e===b?'b':x}">${ic(EV[e].icon)}${EV[e].name}</span>`;return`<article class="od ${c}"><header><span>${head||'Order '+code(r)}</span></header><div class="im">${bag(r).map(p=>`<span class="${p.fam===a?'a':p.fam===b?'b':''}"><img src="${pic(p.id)}" alt="${esc(p.name)}"></span>`).join('')||'<small>Nothing from these 16 groups</small>'}</div><div class="tg">${t(payOf(r))}${EV.late.test(r)?t('late','ko'):t('ontime','ok')}${EV.bad.test(r)?t('bad','ko'):t('good','ok')}${[a,b].some(e=>e==='rain'||e==='norain')?t(EV.rain.test(r)?'rain':'norain'):''}</div></article>`};
 
 /* the ride, drawn as a small street map */
 const ROUTE='M66 312 L66 236 L150 236 L150 150 L262 150 L262 84 L322 84';

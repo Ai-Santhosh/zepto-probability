@@ -44,3 +44,7 @@
 .tw>.ct,.tw .ct{margin:0;width:100%}.ct th.a{color:var(--a)}.ct th.b{color:var(--b)}
 .sec.d .paper .say{color:var(--soft)}
 .ops button img{width:34px;height:30px;object-fit:contain;flex:none}.ops button img[src*=upi]{background:#fff;border-radius:6px;padding:3px}
+/* three kinds of AND */
+.k3 button{min-height:92px;padding:14px 18px;text-align:left;font-size:19px}.k3 small{font-size:15px;margin:4px 0 8px;line-height:1.35}.k3 b{font-size:17px}.k3 button[data-kd=dep][aria-pressed=true]{background:#5f0ca6}.k3 button[data-kd=ind][aria-pressed=true]{background:#0b5d63}.k3 button[data-kd=exc][aria-pressed=true]{background:#9c0c41}.still{pointer-events:none}.k3t tr.on :is(th,td){background:var(--aw)}.k3t :is(th,td):first-child{padding-left:14px}.k3t :is(th,td):last-child{padding-right:14px}.k3t tbody td{vertical-align:middle}
+.one .od{margin:16px 0 0;background:#f7f2fc}.one .od .im span{background:#fff}.one:empty{display:none}
+.chn+.tell{margin:16px 0 18px}

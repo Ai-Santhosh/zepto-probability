@@ -12,4 +12,4 @@ for(const b of[...V.querySelectorAll('button:not([disabled])')]){if(performance.
 await wait(750);
 for(const d of V.querySelectorAll('[data-dial]')){const r=d.querySelector('[type=range]');for(const x of[r.min,r.max,(+r.min+ +r.max)/2]){r.value=x;r.dispatchEvent(new Event('input',{bubbles:true}));moves++;look(`${d.dataset.dial}=${x}`)}}
 for(const s of V.querySelectorAll('select'))for(const o of[...s.options].slice(0,30)){s.value=o.value;s.dispatchEvent(new Event('change',{bubbles:true}));moves++;}look('after lists');
-await wait(60);removeEventListener('error',onE);removeEventListener('unhandledrejection',onE);window.print=P;return{id,clicks,moves,bad:[...new Set(bad)].slice(0,8)}};
+if(!clicks)bad.push('nothing to press, the page did not load');await wait(60);removeEventListener('error',onE);removeEventListener('unhandledrejection',onE);window.print=P;return{id,clicks,moves,bad:[...new Set(bad)].slice(0,8)}};

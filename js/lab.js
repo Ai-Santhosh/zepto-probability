@@ -2,7 +2,7 @@
    Also here: the order feed on the phone and the tree. */
 (function(){
 const{$,$$,ic,esc,num,pct,EV,ROWS,face,picks,dial,dials,setDial,glide,pairOf,clamp}=K;
-const TWO=['Delivery','Review'],low=e=>EV[e].name.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase()),p2=x=>Number.isFinite(x)?(x*100).toFixed(2)+'%':'n/a';
+const TWO=['Delivery','Review','Weather'],low=e=>EV[e].name.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase()),p2=x=>Number.isFinite(x)?(x*100).toFixed(2)+'%':'n/a';
 /* whole orders cannot always hit a x b / N exactly, so half an order either way counts as independent */
 const kindOf=q=>q.kind==='dep'&&Math.abs(q.both-q.a*q.b/q.N)<.5?'ind':q.kind;
 const lab=(box,{a='milk',b='bread',tries=[],draw})=>{
@@ -37,11 +37,11 @@ const feed=(dev,{title='Latest orders',go='Show 10 more orders'}={})=>{const bod
  return draw};
 
 /* the tree: first A or not A, then B or not B */
-const OPP={late:'On time',ontime:'Late',bad:'Good review',good:'Bad review'},notName=e=>OPP[e]||'No '+low(e);
+const OPP={late:'On time',ontime:'Late',bad:'Good review',good:'Bad review'},notName=e=>OPP[e]||(e==='norain'?'Rain':'No '+low(e));
 const tree=(q,an,bn,on=['ab'],[xa,xb,lf]=['No '+an,'No '+bn])=>{const x=[74,300,548],y1=[92,258],y2=[40,140,212,312],W=q.N||1000;
  const e=(xa,ya,xb,yb,p,c,k)=>{const mx=(xa+xb)/2+(k?6:0),my=(ya+yb)/2;return`<path d="M${xa} ${ya}C${(xa+xb)/2} ${ya} ${(xa+xb)/2} ${yb} ${xb} ${yb}" fill="none" stroke="${c}" stroke-width="${2+p*13}" stroke-linecap="round" opacity=".85"/><rect x="${mx-35}" y="${my-14}" width="70" height="28" rx="9" fill="#fff"/><text x="${mx}" y="${my+6}" text-anchor="middle">${pct(p)}</text>`};
  const box=(cx,cy,w,t,n,f,c='#fff')=>`<g><rect x="${cx-w/2}" y="${cy-25}" width="${w}" height="50" rx="13" fill="${f}"/><text x="${cx}" y="${cy-3}" text-anchor="middle" style="fill:${c};font-size:15px">${esc(t)}</text><text x="${cx}" y="${cy+17}" text-anchor="middle" style="fill:${c};font-size:18px;font-weight:800">${num(+n.toFixed(1))}</text></g>`;
  const na=q.pa*W,nn=W-na,leaf=[[lf?.[0]||`${an} and ${bn}`,na*q.bga,'ab','#4a0a6e'],[lf?.[1]||`Only ${an}`,na*(1-q.bga),'a','#7a10d0'],[lf?.[2]||`Only ${bn}`,nn*q.bgna,'b','#d8125b'],[lf?.[3]||'Neither',nn*(1-q.bgna),'n','#6a5a7d']];
  return`<div class="tw"><svg class="tree" viewBox="0 0 640 352" role="img" aria-label="Tree: ${esc(an)} ${pct(q.pa)}, then ${esc(bn)} ${pct(q.bga)} with ${esc(an)} and ${pct(q.bgna)} without">${e(x[0]+50,175,x[1]-62,y1[0],q.pa,'#7a10d0')}${e(x[0]+50,175,x[1]-62,y1[1],1-q.pa,'#a796b8')}${e(x[1]+62,y1[0],x[2]-84,y2[0],q.bga,'#d8125b',1)}${e(x[1]+62,y1[0],x[2]-84,y2[1],1-q.bga,'#a796b8',1)}${e(x[1]+62,y1[1],x[2]-84,y2[2],q.bgna,'#d8125b',1)}${e(x[1]+62,y1[1],x[2]-84,y2[3],1-q.bgna,'#a796b8',1)}${box(x[0],175,112,'All orders',W,'#1d0b2e')}${box(x[1],y1[0],128,an,na,'#7a10d0')}${box(x[1],y1[1],128,xa,nn,'#6a5a7d')}${leaf.map(([t,n,k,f],i)=>`<g opacity="${on.includes(k)?1:.42}">${box(x[2],y2[i],172,t,n,f)}</g>`).join('')}</svg></div>`};
-window.LabKit={notName,lab,TRIES,kindOf,feed,tree,low,p2};
+window.LabKit={pool,notName,lab,TRIES,kindOf,feed,tree,low,p2};
 })();

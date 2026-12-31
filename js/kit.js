@@ -14,11 +14,12 @@ const EV={};FAMS.forEach((f,k)=>EV[f]={id:f,name:NAMES[f],g:'Products',img:f,say
 [['upi','UPI','Payment',0,'is paid by UPI','smartphone'],['cod','COD','Payment',1,'is paid in cash','banknote'],['card','Card','Payment',2,'is paid by card','credit-card']].forEach(([id,name,g,p,say,icon])=>EV[id]={id,name,g,icon,say,test:r=>(r.v>>16&3)===p});
 EV.late={id:'late',name:'Late',g:'Delivery',icon:'clock',say:'comes late',test:r=>r.v>>18&1};EV.ontime={id:'ontime',name:'On time',g:'Delivery',icon:'circle-check',say:'comes on time',test:r=>!(r.v>>18&1)};
 EV.bad={id:'bad',name:'Bad review',g:'Review',icon:'thumbs-down',say:'gets a bad review',test:r=>r.v>>19&1};EV.good={id:'good',name:'Good review',g:'Review',icon:'thumbs-up',say:'gets a good review',test:r=>!(r.v>>19&1)};
-const ROWS=Array.from({length:ORDERS.length/5},(_,i)=>({i:i+1,v:parseInt(ORDERS.slice(i*5,i*5+5),16)}));
+EV.rain={id:'rain',name:'Rain',g:'Weather',icon:'cloud-rain',say:'goes out in the rain',test:r=>r.v>>20&1};EV.norain={id:'norain',name:'No rain',g:'Weather',icon:'sun',say:'goes out when it is dry',test:r=>!(r.v>>20&1)};
+const ROWS=Array.from({length:ORDERS.length/5},(_,i)=>({i:i+1,v:parseInt(ORDERS.slice(i*5,i*5+5),16)|(parseInt(RAIN[i>>2],16)>>(3-i%4)&1)<<20}));
 const count=(t,l=ROWS)=>l.reduce((s,r)=>s+(t(r)?1:0),0);
 const pairOf=(a,b,l=ROWS)=>({N:l.length,a:count(EV[a].test,l),b:count(EV[b].test,l),both:count(r=>EV[a].test(r)&&EV[b].test(r),l)});
 const face=(e,c='')=>EV[e].img?`<img class="${c}" src="assets/img/products/${FACE[EV[e].img]}.webp" alt="">`:e==='upi'?`<img class="${c}" src="assets/logos/upi.svg" alt="">`:ic(EV[e].icon);
-const evSelect=(id,cur)=>`<select data-ev="${id}" aria-label="Event ${id.toUpperCase()}">${['Products','Payment','Delivery','Review'].map(g=>`<optgroup label="${g}">${Object.values(EV).filter(e=>e.g===g).map(e=>`<option value="${e.id}" ${e.id===cur?'selected':''}>${e.name}</option>`).join('')}</optgroup>`).join('')}</select>`;
+const evSelect=(id,cur)=>`<select data-ev="${id}" aria-label="Event ${id.toUpperCase()}">${['Products','Payment','Delivery','Weather','Review'].map(g=>`<optgroup label="${g}">${Object.values(EV).filter(e=>e.g===g).map(e=>`<option value="${e.id}" ${e.id===cur?'selected':''}>${e.name}</option>`).join('')}</optgroup>`).join('')}</select>`;
 const picks=(a,b)=>`<div class="picks"><label><span class="pi" data-face="a">${face(a)}</span><small>Event A</small>${evSelect('a',a)}</label><label><span class="pi" data-face="b">${face(b)}</span><small>Event B</small>${evSelect('b',b)}</label></div>`;
 
 /* ---- small pieces of maths ---- */

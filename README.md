@@ -15,7 +15,7 @@ Learn probability from 1,000 grocery orders. Every lesson has a working copy of 
 | Axioms | Change the payment shares and try to break a rule |
 | NOT | Set how often orders come late, then place orders |
 | OR | Tap the parts of the circles and see the double count |
-| AND | Fill a cart, then send customers down a tree |
+| AND | Fill a cart, compare dependent, independent and mutually exclusive events with rain, delay and payment, then send orders down a tree |
 | GIVEN | Change the cart and watch the suggestions change |
 | Bayes | Open bad reviews and guess which orders were late |
 | Reviews | Type a review and watch Naive Bayes read it |
